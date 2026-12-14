@@ -1,8 +1,24 @@
 # Views - lecture notes
 
-**Related handout topics:** lectures 39-40
+**Related lectures:** Lectures 39-40.
+**Handout pages:** pp. 280-287.
 
-A view is a named query that can be used like a table in later queries. A regular SQL Server view stores its definition rather than a separate, automatically refreshed copy of the result.
+A **view** is a named query that can be used in later queries as a virtual relation. In SQL Server, a regular view stores its query definition; it does not normally store an independent, automatically refreshed copy of the result.
+
+## Lectures 39-40 - Views and their behavior
+
+## Why use a view?
+
+A view can:
+
+- show only the rows and columns relevant to a task;
+- provide a clear name for a reusable query;
+- hide some details of the underlying tables from a user;
+- simplify queries that would otherwise repeat the same logic.
+
+The base tables remain the source of the data. When their values change, a regular view reflects those changes when queried.
+
+## Create and query a view
 
 ```sql
 CREATE VIEW ABlockClasses AS
@@ -11,14 +27,21 @@ FROM Class
 WHERE Venue = 'A Block';
 ```
 
-Query it with `SELECT` to check the rows and columns it exposes. A view can:
+Use the view in a query just as you would a table:
 
-- present only the columns and rows a task or user needs;
-- hide complexity by giving a query a useful name;
-- limit which base-table data is exposed to a user.
+```sql
+SELECT CourseCode, Venue
+FROM ABlockClasses;
+```
 
-Views do not replace the base tables. Changes to base data are reflected when a regular view is queried. SQL Server has additional rules for updating views, especially when they join or aggregate data; this lab only requires reading from a filtered view.
+Test a view by checking both its columns and its rows. Confirm the filter expresses the requirement exactly.
+
+## View limitations
+
+Some simple views can be updated, but updates become restricted or ambiguous when a view combines tables, groups rows, or uses aggregate calculations. Treat the view as a read interface unless the task specifically asks you to update through it. `WITH CHECK OPTION` can restrict changes made through a view so that updated rows continue to satisfy its filter.
+
+The handout also distinguishes views by how results are produced. For this lab, focus on ordinary SQL Server views and their query definitions; physically stored or indexed results have additional DBMS-specific behavior.
 
 Continue with the [assignment](assignment-15.docx) or return to the [lab guide](README.md).
 
-Source: original summary of related topics in the [CS403 handout](../../resources/CS403-handouts.pdf).
+Source: original study notes based on the [CS403 handout](../../resources/CS403-handouts.pdf).

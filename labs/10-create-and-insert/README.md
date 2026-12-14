@@ -1,6 +1,6 @@
 # Lab 10 - Create tables and insert records
 
-**Optional handout references:** lectures 25-27 and 29 (SQL data types, command categories, table definition, and data manipulation)
+**Handout references:** lectures 25-26 and 29 (SQL data types, table definition, and inserting data)
 
 Read the [lecture notes](lecture-notes.md) for SQL table and insert patterns.
 

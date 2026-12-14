@@ -1,33 +1,57 @@
 # Data flow diagrams - lecture notes
 
-**Related handout topics:** lectures 5-6
+**Read in order:** Lecture 05, then Lecture 06.
+**Handout pages:** Lecture 05, pp. 50-62; Lecture 06, pp. 63-69.
 
-A data flow diagram (DFD) describes how information moves through a system. It focuses on inputs, transformations, storage, and outputs rather than program logic or screen layouts.
+These lectures move from understanding a system to drawing how information moves through it. A DFD is a model of information flow, not a screen mock-up, program flowchart, or list of decisions.
 
-## Main elements
+## Lecture 05 - System study and DFD foundations
 
-- **External entity:** a person or system outside the boundary that sends data to the system or receives data from it.
-- **Process:** transforms incoming data into outgoing data. Give processes clear action names.
-- **Data flow:** a labeled arrow showing what information moves and in which direction.
-- **Data store:** information the system retains for later use.
+Before designing a database, learn how the organization works. Identify the users, the activities they perform, the information they need, and how information moves between parts of the system. Requirements gathered from interviews, observation, or existing documents inform the design.
 
-## Two useful levels
+A typical development path is:
 
-- **Context diagram:** represent the whole system as one process. Show the external entities and the information exchanged with them. Keep internal processes and data stores out of this view.
-- **Level 0 diagram:** break the system into its main processes and show the important data flows and stores. Keep the detail balanced: include the main work without turning the diagram into tiny implementation steps.
+1. Study the current environment and requirements.
+2. Model the required data and processes.
+3. Choose and implement a logical and physical database design.
+4. Build and test the applications that use it.
+5. Operate, maintain, and improve the system.
 
-The inputs and outputs visible at the system boundary should remain consistent when moving from the context view to level 0. Decompose a level 0 process further only when more detail is useful.
+The DFD is a communication tool during system study. It keeps attention on the source, transformation, storage, and destination of data. A DFD does not specify detailed program control or decision logic.
 
-## Apply this to a scenario
+### DFD building blocks
 
-Underline the nouns that may be external entities or data stores, then identify the actions that transform information. Trace each flow from its source to its destination and label it with the information being passed.
+- **External entity:** a person, organization, or other system outside the modeled boundary.
+- **Process:** transforms data; name it with an action, such as `Record order`.
+- **Data flow:** an arrow labeled with the information moving, such as `Order details`.
+- **Data store:** information retained for later use, such as `Orders`.
 
-## Check yourself
+An arrow should represent data, not an unexplained action. A process should have meaningful input and output: if data enters and leaves unchanged, ask what transformation the process represents.
 
-- Is the system represented by a single process in the context diagram?
-- Does every arrow describe information rather than control or timing?
-- Can each level 0 process be explained by its inputs and outputs?
+### Context and level 0
+
+A **context diagram** shows the entire system as one process and the external entities that exchange information with it. It deliberately omits internal data stores and internal process detail.
+
+A **level 0 DFD** opens that single process into the system's main activities. It can show multiple processes, data stores, and external entities. Keep the diagram at a useful level: too much detail makes it hard to understand; too little hides major work.
+
+## Lecture 06 - Decomposing a process
+
+A **detailed DFD** expands one level 0 process when its internal work needs explanation. It is optional; create one only where the extra detail helps. Number child processes to show which parent they expand: if process `2.0` is expanded, its steps may be `2.1`, `2.2`, and `2.3`.
+
+The detailed diagram must agree with its parent. The external inputs and outputs of the expanded process should still make sense when the child processes are considered together. Keep each diagram readable and name all processes, stores, entities, and flows clearly.
+
+## Worked example: equipment booking
+
+At context level, model `Equipment Booking System` as one process. A `Student` sends a `Booking request` and receives a `Booking result`; a `Staff member` sends `Equipment availability` and receives a `Booking schedule`.
+
+At level 0, split the system into `Check availability`, `Record booking`, and `Prepare schedule`. Add an `Equipment` store and a `Bookings` store only when the process needs to read or retain those facts.
+
+## Check your understanding
+
+- Why are there no data stores in a context diagram?
+- What should stay consistent between a context diagram and level 0?
+- When is it useful to expand a level 0 process into a detailed DFD?
 
 Continue with the [assignment](assignment-02.docx) or return to the [lab guide](README.md).
 
-Source: original summary of related topics in the [CS403 handout](../../resources/CS403-handouts.pdf).
+Source: original study notes based on the [CS403 handout](../../resources/CS403-handouts.pdf).

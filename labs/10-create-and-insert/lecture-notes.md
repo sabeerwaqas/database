@@ -1,32 +1,55 @@
 # Create tables and insert data - lecture notes
 
-**Related handout topics:** lectures 25-27 and 29
+**Read in order:** Lecture 25 (SQL and data types), Lecture 26 (`CREATE TABLE`), then Lecture 29 (`INSERT`).
+**Handout pages:** Lecture 25, pp. 196-200; Lecture 26, pp. 201-205; Lecture 29, pp. 215-219.
 
-SQL separates defining database structures from working with their data:
+This lab moves from a logical table design to a working SQL Server database. The lectures below provide the SQL you need for defining tables and loading their first rows.
 
-- **DDL** defines objects such as databases and tables. `CREATE TABLE` defines columns, data types, and constraints.
-- **DML** retrieves or changes rows. `INSERT` adds rows; `SELECT` reads them.
+## Lecture 25 - SQL and data types
 
-## Choose types and constraints
+SQL statements can define structures or work with stored data:
 
-Use a type that matches the value: integer or decimal for numbers, `date`/`time` for temporal values, and `varchar`/`nvarchar` for text. Use a primary key to identify a row and `NOT NULL` when a value is required. Add foreign keys when a column refers to a key in another table.
+- **DDL** (data definition language) defines objects such as databases and tables.
+- **DML** (data manipulation language) reads and changes rows, for example with `SELECT`, `INSERT`, `UPDATE`, and `DELETE`.
+
+Choose a SQL Server type to fit each value. Common choices include `int` for whole numbers, `decimal(p,s)` for exact numeric values, `date` or `time` for temporal values, and `varchar(n)` or `nvarchar(n)` for text. `nvarchar` supports Unicode text. Avoid storing dates, times, or numbers as text when they need to be compared or calculated.
+
+## Lecture 26 - Define a table
+
+`CREATE TABLE` gives a table its columns, types, and integrity rules. Constraints make incorrect data harder to insert:
+
+- `PRIMARY KEY` uniquely identifies a row and cannot be `NULL`.
+- `NOT NULL` requires a value.
+- `FOREIGN KEY` restricts references to rows that exist in a related table.
+- `UNIQUE` prohibits duplicate values (or duplicate combinations for a multi-column constraint).
+- `CHECK` enforces a condition; `DEFAULT` supplies a value when an insert omits that column.
 
 ```sql
-CREATE TABLE Example (
-    ExampleID int NOT NULL PRIMARY KEY,
-    Label nvarchar(50) NOT NULL
+CREATE TABLE Workshop (
+    WorkshopID int NOT NULL PRIMARY KEY,
+    Title nvarchar(80) NOT NULL,
+    Fee decimal(8, 2) NOT NULL CHECK (Fee >= 0),
+    StartsAt time NOT NULL
 );
-
-INSERT INTO Example (ExampleID, Label)
-VALUES (1, N'First row');
 ```
 
-Listing the target columns in each `INSERT` makes the relationship between values and columns explicit. Insert parent rows before rows that reference them through foreign keys.
+Design keys and relationships before inserting data. If one table references another, create and populate the referenced (parent) table first.
 
-## Practice loop
+## Lecture 29 - Insert rows
 
-Create the tables, insert the supplied records, then use a small `SELECT` to verify the result. If an insert fails, check column order, type compatibility, required values, and key uniqueness.
+Use an explicit column list so each value's destination is clear:
+
+```sql
+INSERT INTO Workshop (WorkshopID, Title, Fee, StartsAt)
+VALUES (1, N'Query Basics', 25.00, '09:30');
+```
+
+Text literals use quotes; the `N` prefix marks a Unicode string literal. Each value must be compatible with its column type and satisfy all constraints. An omitted column must allow `NULL`, have a default, or otherwise SQL Server will reject the insert.
+
+## Practice and debug
+
+Create the tables in dependency order, insert the supplied records, then run a small `SELECT` to verify them. When a statement fails, check the exact error, column order, type compatibility, required values, duplicate keys, and foreign-key references.
 
 Continue with the [assignment](assignment-10.docx) or return to the [lab guide](README.md).
 
-Source: original summary of related topics in the [CS403 handout](../../resources/CS403-handouts.pdf).
+Source: original study notes based on the [CS403 handout](../../resources/CS403-handouts.pdf).

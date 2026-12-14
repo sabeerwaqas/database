@@ -1,23 +1,51 @@
 # Mapping an ERD to relations - lecture notes
 
-**Related handout topic:** lecture 16
+**Related lecture:** Lecture 16.
+**Handout pages:** pp. 140-147. Read this after the relational model and integrity constraints in Lecture 15.
 
-The ERD is a conceptual model. Mapping turns its entities and relationships into tables, columns, and key constraints that a relational database can implement.
+Mapping turns a conceptual ERD into a relational schema. The key question is how each entity and relationship can be represented while preserving identity, cardinality, and optionality.
 
-## Mapping checklist
+## Lecture 16 - Mapping relationships
 
-1. Create a relation for each entity type. Its attributes become columns and its identifier becomes the primary key.
-2. For a **one-to-many** relationship, put the primary key from the one-side into the many-side as a foreign key.
-3. For a **many-to-many** relationship, create a linking relation. Include the participating primary keys as foreign keys; together they often form its primary key. Put relationship-specific attributes in this relation.
-4. For a **one-to-one** relationship, use a foreign key on the side where it best expresses required/optional participation. Add a uniqueness constraint if needed to enforce one-to-one.
-5. For a supertype/subtype design, give each type a relation; use the supertype key in each subtype relation to identify and link the matching instance.
+## Map entities and attributes
 
-A foreign key must refer to an existing key in the parent relation (or be `NULL` when optional). Use `NOT NULL` when the relationship is mandatory.
+Start with one relation per regular entity. Put its identifier in the primary-key position and add its simple attributes as columns. A weak/dependent entity needs the identifier of its owner as part of the way it is identified.
 
-## Validate the result
+Relational columns hold atomic values:
 
-Every entity should have a relation, and every ERD relationship should have a corresponding foreign key or linking relation. Check that key placement matches the relationship's cardinality and optionality.
+- Break a composite attribute into its useful simple parts (for example, an address into street and city).
+- Move a multi-valued attribute into a separate relation. Include the owner's key and the value; their combination can identify each value row.
+- A derived value may be computed from stored facts instead of being stored redundantly.
+
+## Map relationships by cardinality
+
+### One-to-many
+
+Put the primary key from the **one** side into the relation on the **many** side as a foreign key.
+
+```text
+Team(TeamID, TeamName)
+Member(MemberID, Name, TeamID)
+```
+
+`Member.TeamID` refers to `Team.TeamID`. If every member must belong to a team, make the foreign key required; if assignment is optional, allow `NULL`.
+
+### Many-to-many
+
+Create a linking relation containing keys from both participating relations. These foreign keys usually form a composite primary key. Add attributes that describe the association to the linking relation, not arbitrarily to either parent.
+
+### One-to-one
+
+Use one relation's key as a foreign key in the other, typically on the side where participation is required. Add a uniqueness rule on that foreign key so that one parent cannot be linked to many rows.
+
+### Unary and supertype relationships
+
+A unary one-to-one or one-to-many relationship can use a foreign key that refers back to the same relation. A unary many-to-many relationship needs a separate link table. For a supertype/subtype design, the subtype relation carries the supertype key so the subtype instance has the same identity and a link to its common record.
+
+## Validate the mapping
+
+For every relation, mark its primary key and foreign keys. Check that a one-to-many key landed on the many side, every many-to-many association has a link relation, and required relationships use non-null foreign keys.
 
 Continue with the [assignment](assignment-06.docx) or return to the [lab guide](README.md).
 
-Source: original summary of related topics in the [CS403 handout](../../resources/CS403-handouts.pdf).
+Source: original study notes based on the [CS403 handout](../../resources/CS403-handouts.pdf).

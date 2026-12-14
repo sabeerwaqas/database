@@ -1,15 +1,15 @@
 # CS403 Database Management System - Practical Learning Path
 
-This repository turns the CS403 practical assignments into a simple, ordered path. Each lab folder contains a short guide, original lecture summaries in Markdown, the assignment, and its solution when one was provided.
+This repository turns the CS403 practical assignments into a simple, ordered path. Each lab folder contains a guide, original lecture-by-lecture study notes in Markdown, the assignment, and its solution when one was provided.
 
 ## How to use this repository
 
-1. Read the folder's `README.md`.
-2. Work through the practical labs in order; the short notes are enough to get started.
+1. Read the folder's `README.md` to understand the lab goal.
+2. Read its `lecture-notes.md` from the first lecture heading to the last. The notes explain the relevant handout topics in a learner-first order and include the handout's printed page references.
 3. Attempt `assignment-NN.docx` before opening `solution-NN.docx`.
 4. For SQL labs, run your queries in SQL Server and keep your own scripts alongside your work.
 
-The lecture numbers in lab notes are optional pointers to related topics in the original handout. They are not a watch order: some labs combine multiple lectures, and some course lectures are not represented by a lab. You do not need to work through the handout sequentially to use this path.
+The lecture numbers in each note are ordered study sections, not a requirement to watch the university videos. Some labs combine relevant topics from multiple handout lectures; the notes arrange those topics in the order needed for the practical work. The original handout remains available under [Course resources](#course-resources) for extra detail.
 
 ## Prepare before the SQL labs
 

@@ -1,6 +1,6 @@
 # Lab 16 - Views with conditions
 
-**Optional handout references:** lectures 39-41 (views, view characteristics, and materialized views)
+**Handout references:** lectures 39-40 (views and their characteristics). Lecture 41's materialized-view discussion is optional background and is not required for this lab.
 
 Read the [lecture notes](lecture-notes.md) for views that use aggregate conditions.
 
